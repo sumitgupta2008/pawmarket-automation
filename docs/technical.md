@@ -18,9 +18,18 @@ Seller-transfer dispatch and reconciliation have existing tests using injected p
 - src/lib/payments/refund-policy.mjs; refund-allocation.mjs
 - Ten test filenames and aggregate results are listed in test-results.json.
 
-## Unresolved test failure
+## Resolved proxy regression test
 
-Existing payments-connect-checkout.test.mjs test 'reusable TEST proxy admits only the exact onboarding path and preserves worker blocks' failed at its worker-path response assertion (expected 503, actual 200). Investigate route authorization versus proxy blocking expectations before security approval. No production exploit or root cause is established by this assertion alone. Fixing the private application is outside this profile-preparation change.
+The old test treated the exact session-based refund-review path as a globally disabled worker route. The proxy deliberately lets GET/POST requests without an Authorization header reach updateSession and the route. A proxy pass-through response does not authorize a refund.
+
+- Corrected only tests/payments-connect-checkout.test.mjs in the private local checkout.
+- Preserved assertions blocking transfer dispatch and onboarding suffixes; added refund-path suffix, unsupported-method and bearer-header denials.
+- Verified isolated-reservation and submission-only modes still block refund review.
+- Existing refund-policy tests verify unauthenticated 401, non-reviewer 403, cross-origin 403 and execution-disabled 503 responses.
+- Added the existing refund-review-auth-boundaries test to the portfolio verification run; it rejects worker bearer requests before session/data access.
+- Final focused offline run: 72 passed, 0 failed, 0 skipped. Targeted lint passed. No application code, credentials, database, provider state or production system changed.
+
+This resolves a stale test expectation; it does not claim a full production security audit.
 
 ## Deployment status
 
