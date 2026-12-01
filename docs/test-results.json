@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-01",
+  "exitCode": 1,
+  "network": "blocked by preload; no environment files loaded",
+  "files": [
+    "tests/payments-money.test.mjs",
+    "tests/payments-connect-checkout.test.mjs",
+    "tests/payments-webhook.test.mjs",
+    "tests/phase3-final-balance.test.mjs",
+    "tests/seller-transfer-dispatcher.test.mjs",
+    "tests/refund-policy.test.mjs",
+    "tests/refund-allocation.test.mjs",
+    "tests/dispute-refund-foundation.test.mjs",
+    "tests/payment-transfer-reconciliation.test.mjs",
+    "tests/financial-event-webhook.test.mjs"
+  ],
+  "totals": [
+    "# tests 71",
+    "# suites 0",
+    "# pass 70",
+    "# fail 1",
+    "# cancelled 0",
+    "# skipped 0",
+    "# todo 0",
+    "# duration_ms 1014.8601"
+  ],
+  "failures": [
+    "not ok 31 - reusable TEST proxy admits only the exact onboarding path and preserves worker blocks"
+  ]
+}
